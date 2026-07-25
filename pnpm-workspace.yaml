@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+  msw: true
+  sharp: true
+minimumReleaseAge: 10080 #1week
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - "reselect@5.1.1"
+  - "semver@6.3.1"

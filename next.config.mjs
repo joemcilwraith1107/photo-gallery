@@ -6,8 +6,8 @@ const config = {
 		remotePatterns: [
 			{
 				protocol: "https",
-				hostname: "ik.imagekit.io",
-				pathname: "/ziadpvldoaq/Portfolio/**",
+				hostname: "f005.backblazeb2.com",
+				pathname: "/file/jm-pb-3525/photos/**",
 			},
 		],
 		loader: "default",

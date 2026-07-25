@@ -1,20 +1,43 @@
+import Image from "next/image";
+import Link from "next/link";
 import Footer from "@/components/Footer";
-import ImageGallery from "@/components/ImageGallery";
 import ScrollToTop from "@/components/ScrollToTop";
-import getAllPhotoData from "@/lib/getAllPhotoData";
-import getFilterData from "@/lib/getFilterData";
-import type { ImagesData } from "@/types";
+import { getImagesByTag } from "@/lib/dbQuery";
+import { rNum } from "@/lib/utils";
 
 export default async function Page() {
-	const photoData: Promise<ImagesData[]> = getAllPhotoData();
-	const tagsData: Promise<string[]> = getFilterData();
-
-	const [photos, tags] = await Promise.all([photoData, tagsData]);
+	const images = await getImagesByTag("home");
+	const number = await rNum(images.length);
 
 	return (
 		<div className="flex h-screen flex-col justify-between">
 			<main className="shrink basis-11/12">
-				<ImageGallery photos={photos} tags={tags} />
+				<div className="size-full grid grid-cols-6">
+					<div className="col-span-1"></div>
+					<div className="col-span-4 grid grid-rows-6">
+						<div className="col-span-4 row-span-1"></div>
+						<div className="col-span-4 row-span-4">
+							<div className="relative size-full">
+								<Image
+									src={`${process.env.GALLERY_URL}/${images[number].name}.webp`}
+									alt={`${images[number].customMetadata.Caption}`}
+									fill
+									className="object-contain"
+									sizes="(max-width: 768px) 90vw, (max-width: 1200px) 75vw, 60vw"
+									loading="eager"
+								/>
+							</div>
+						</div>
+						<div className="col-span-4 row-span-1 flex items-center justify-center">
+							<div className="w-1/4 flex justify-between">
+								<h1>words</h1>
+								<h1> | </h1>
+								<Link href="/gallery">pictures</Link>
+							</div>
+						</div>
+					</div>
+					<div className="col-span-1"></div>
+				</div>
 			</main>
 			<ScrollToTop />
 			<Footer />
