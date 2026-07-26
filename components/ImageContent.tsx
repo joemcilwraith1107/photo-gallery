@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import type { TImagesSelect } from "@/lib/db/schema";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel";
 
 type Params = {
-	image: TImagesSelect;
+	images: 	TImagesSelect[];
 };
 
-export default function ImageContent({ image }: Params) {
+export default function ImageContent({ images }: Params) {
 	const calculateImageDimensions = (image: TImagesSelect) => {
 		const maxWidth = window.innerWidth * 0.9;
 		const maxHeight = window.innerHeight * 0.9;
@@ -30,21 +31,21 @@ export default function ImageContent({ image }: Params) {
 	};
 	return (
 		<div className="flex flex-col">
-			<div className="relative" style={calculateImageDimensions(image)}>
-				<Image
-					src={`${process.env.GALLERY_URL}/${image.name}.webp`}
-					alt={image.customMetadata.Caption}
-					fill
-					className="object-contain"
-					sizes="(max-width: 768px) 90vw, (max-width: 1200px) 75vw, 60vw"
-					priority
-				/>
-			</div>
-			<div className="relative">
-				<p className="text-center text-lg font-normal text-slate-900">
-					{image.customMetadata.Caption}
-				</p>
-			</div>
+		<Carousel className="w-full max-w-[12rem] sm:max-w-xs">
+          <CarouselContent>
+            {images.map((image, index) => (
+              <CarouselItem key={image.id}>
+                <div className="p-1">
+
+                      <span className="text-4xl font-semibold">{image.name}</span>
+
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
 		</div>
 	);
 }

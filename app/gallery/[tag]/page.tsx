@@ -9,6 +9,7 @@ import {
 	CarouselPrevious,
 } from "@/components/ui/carousel";
 import { getImagesByTag, getTagInfo, getTags } from "@/lib/dbQuery";
+import ImageContent from "@/components/ImageContent";
 
 export async function generateStaticParams() {
   const tags = await getTags		()
@@ -25,12 +26,11 @@ export default async function Page({
 }) {
   const { tag } = await params;
   const images = await getTagInfo(tag).then(t => getImagesByTag(t.name));
-	console.log(images)
 	return (
 		<div className="flex h-screen flex-col justify-between">
       <main className="shrink basis-11/12">
-        <p>tag gallery</p>
-			</main>
+        <ImageContent images={images} />
+      </main>
 			<ScrollToTop />
 			<Footer />
 		</div>
