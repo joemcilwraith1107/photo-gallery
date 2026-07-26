@@ -1,22 +1,14 @@
-import Image from "next/image";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import {
-	Carousel,
-	CarouselContent,
-	CarouselItem,
-	CarouselNext,
-	CarouselPrevious,
-} from "@/components/ui/carousel";
-import { getImagesByTag, getTagInfo, getTags } from "@/lib/dbQuery";
 import ImageContent from "@/components/ImageContent";
+import { getImagesByTag, getTagInfo, getTags } from "@/lib/dbQuery";
 
 export async function generateStaticParams() {
-  const tags = await getTags		()
+	const tags = await getTags();
 
-  return tags.map((tag) => ({
-    tag: tag.sanitisedName,
-  }))
+	return tags.map((tag) => ({
+		tag: tag.sanitisedName,
+	}));
 }
 
 export default async function Page({
@@ -24,13 +16,13 @@ export default async function Page({
 }: {
 	params: Promise<{ tag: string }>;
 }) {
-  const { tag } = await params;
-  const images = await getTagInfo(tag).then(t => getImagesByTag(t.name));
+	const { tag } = await params;
+	const images = await getTagInfo(tag).then((t) => getImagesByTag(t.name));
 	return (
-		<div className="flex h-screen flex-col justify-between">
-      <main className="shrink basis-11/12">
-        <ImageContent images={images} />
-      </main>
+		<div className="flex h-dvh flex-col">
+			<main className="min-h-0 flex-1">
+				<ImageContent images={images} />
+			</main>
 			<ScrollToTop />
 			<Footer />
 		</div>

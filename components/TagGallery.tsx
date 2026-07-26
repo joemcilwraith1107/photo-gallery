@@ -14,11 +14,11 @@ export default async function TagGallery({ images }: GalleryProps) {
 		<div className="container mx-auto px-4 py-8">
 			<div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
 				{images.map((image) => (
+						<Link href={`/gallery/${image.tag.sanitisedName}`} key={image.tag.id}>
 					<div
-						key={image.tag.id}
+
 						className="group relative aspect-square w-full overflow-hidden rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
 					>
-						<Link href={`/gallery/${image.tag.sanitisedName}`}>
 							<Image
 								src={`${process.env.NEXT_PUBLIC_GALLERY_URL}/${image.image.name}-320.webp`}
 								alt={image.image.customMetadata.Caption}
@@ -32,8 +32,8 @@ export default async function TagGallery({ images }: GalleryProps) {
 									{image.tag.name}
 								</span>
 							</div>
-						</Link>
 					</div>
+						</Link>
 				))}
 			</div>
 		</div>

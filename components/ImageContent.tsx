@@ -2,50 +2,44 @@
 
 import Image from "next/image";
 import type { TImagesSelect } from "@/lib/db/schema";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel";
+import {
+	Carousel,
+	CarouselContent,
+	CarouselItem,
+	CarouselNext,
+	CarouselPrevious,
+} from "./ui/carousel";
 
 type Params = {
-	images: 	TImagesSelect[];
+	images: TImagesSelect[];
 };
 
 export default function ImageContent({ images }: Params) {
-	const calculateImageDimensions = (image: TImagesSelect) => {
-		const maxWidth = window.innerWidth * 0.9;
-		const maxHeight = window.innerHeight * 0.9;
-		const aspectRatio = image.width / image.height;
-
-		let width = image.width;
-		let height = image.height;
-
-		if (width > maxWidth) {
-			width = maxWidth - 40;
-			height = width / aspectRatio;
-		}
-
-		if (height > maxHeight) {
-			height = maxHeight - 40;
-			width = height * aspectRatio;
-		}
-
-		return { width, height };
-	};
 	return (
-		<div className="flex flex-col">
-		<Carousel className="w-full max-w-[12rem] sm:max-w-xs">
-          <CarouselContent>
-            {images.map((image, index) => (
-              <CarouselItem key={image.id}>
-                <div className="p-1">
-
-                      <span className="text-4xl font-semibold">{image.name}</span>
-
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
+		<div className="flex h-full w-full items-center justify-center px-12">
+			<Carousel className="h-full w-full" opts={{ align: "center" }}>
+				<CarouselContent className="-ml-0 h-full">
+					{images.map((image) => (
+						<CarouselItem
+							key={image.id}
+							className="flex h-full items-center justify-center pl-0"
+						>
+							<div className="relative h-full w-full max-w-[90vw]">
+								<Image
+									src={`${process.env.NEXT_PUBLIC_GALLERY_URL}/${image.name}.webp`}
+									alt={image.customMetadata.Caption}
+									fill
+									className="object-contain"
+									sizes="90vw"
+									priority
+								/>
+							</div>
+						</CarouselItem>
+					))}
+				</CarouselContent>
+				<CarouselPrevious className="left-2" />
+				<CarouselNext className="right-2" />
+			</Carousel>
 		</div>
 	);
 }
