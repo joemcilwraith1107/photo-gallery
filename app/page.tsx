@@ -19,7 +19,7 @@ export default async function Page() {
 						<div className="col-span-4 row-span-4">
 							<div className="relative size-full">
 								<Image
-									src={`${process.env.GALLERY_URL}/${images[number].name}.webp`}
+									src={`${process.env.NEXT_PUBLIC_GALLERY_URL}/${images[number].name}.webp`}
 									alt={`${images[number].customMetadata.Caption}`}
 									fill
 									className="object-contain"
@@ -30,8 +30,8 @@ export default async function Page() {
 						</div>
 						<div className="col-span-4 row-span-1 flex items-center justify-center">
 							<div className="w-1/4 flex justify-between">
-								<h1>words</h1>
-								<h1> | </h1>
+								<p>words</p>
+								<p> | </p>
 								<Link href="/gallery">pictures</Link>
 							</div>
 						</div>

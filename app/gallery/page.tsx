@@ -1,15 +1,15 @@
 import Footer from "@/components/Footer";
-import ImageGrid from "@/components/ImageGrid";
 import ScrollToTop from "@/components/ScrollToTop";
-import { getHeaderImages, getUniqueTags } from "@/lib/dbQuery";
+import TagGallery from "@/components/TagGallery";
+import { getHeaderImages, getTags } from "@/lib/dbQuery";
 
 export default async function Page() {
-	const tags = await getUniqueTags();
+	const tags = await getTags();
 	const headerImages = await getHeaderImages(tags);
 	return (
 		<div className="flex h-screen flex-col justify-between">
 			<main className="shrink basis-11/12">
-				<ImageGrid images={headerImages} />
+				<TagGallery images={headerImages} />
 			</main>
 			<ScrollToTop />
 			<Footer />

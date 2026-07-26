@@ -1,26 +1,18 @@
-import { arrayOverlaps, isNotNull } from "drizzle-orm";
-import { images, type TImagesSelect } from "./db/schema";
+import { arrayOverlaps, eq } from "drizzle-orm";
+import { images, tags, TTags, type TImagesSelect } from "./db/schema";
 import { db } from "./db/setup";
 
-export const getUniqueTags = async () => {
-	const array: string[] = [];
-	`SELECT DISTINCT tag
-		FROM images, unnest(tags) AS tag
-		WHERE tags IS NOT NULL
-		ORDER BY tag`;
+export const getTags = async () => {
+  const tagList = await db.select().from(tags);
+  return tagList;
+}
 
-	const tD = await db
-		.selectDistinct({ tags: images.tags })
-		.from(images)
-		.where(isNotNull(images.tags))
-		.orderBy(images.tags);
-	for (const d of tD) {
-		const tags = d.tags;
-		for (const tag of tags) {
-			array.push(tag);
-		}
-	}
-	return [...new Set(array)];
+export const getTagInfo = async (tag: string) => {
+	const tagInfo = await db
+		.select()
+		.from(tags)
+		.where(eq(tags.sanitisedName, tag));
+	return tagInfo[0];
 };
 
 export const getImagesByTag = async (tag: string) => {
@@ -32,16 +24,16 @@ export const getImagesByTag = async (tag: string) => {
 	return taggedImages;
 };
 
-export const getHeaderImages = async (tags: string[]) => {
-	const headerImages: { tag: string; image: TImagesSelect }[] = [];
+export const getHeaderImages = async (tags: TTags[]) => {
+	const headerImages: { tag: TTags; image: TImagesSelect }[] = [];
 	const usedImageNames = new Set<string>();
 
 	for (const tag of tags) {
-		if (tag === "home") continue;
+		if (tag.name === "home") continue;
 		const imageData = await db
 			.select()
 			.from(images)
-			.where(arrayOverlaps(images.tags, [tag]));
+			.where(arrayOverlaps(images.tags, [tag.name]));
 		const image = imageData.find((img) => !usedImageNames.has(img.name));
 
 		if (image) {

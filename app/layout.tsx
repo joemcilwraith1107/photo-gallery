@@ -2,11 +2,10 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import "../styles/globals.css";
-import { Montserrat } from "next/font/google";
+import { Nunito_Sans } from "next/font/google";
 import { cn } from "@/lib/utils";
-import type { LayoutProps } from "@/types";
 
-const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-sans" });
+const nunitoSans = Nunito_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
 	title: "Photo Gallery",
@@ -16,16 +15,19 @@ export const metadata: Metadata = {
 	},
 };
 
-export default function RootLayout(props: LayoutProps) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
 	return (
 		<html
 			lang="en"
 			suppressHydrationWarning
-			className={cn("font-sans", montserrat.variable)}
+			className={cn("font-sans", nunitoSans.variable)}
 		>
 			<body>
-				{props.modal}
-				{props.children}
+				{children}
 				<SpeedInsights />
 				<Analytics />
 			</body>
