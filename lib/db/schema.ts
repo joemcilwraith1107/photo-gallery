@@ -4,6 +4,7 @@ import {
 	integer,
 	json,
 	pgTable,
+	serial,
 	text,
 	varchar,
 } from "drizzle-orm/pg-core";
@@ -22,4 +23,11 @@ export const images = pgTable("images", {
 	size: integer().notNull(),
 });
 
+export const tags = pgTable("tags", {
+	id: serial().primaryKey(),
+	name: varchar().notNull(),
+	sanitisedName: varchar().notNull(),
+});
+
 export type TImagesSelect = typeof images.$inferSelect;
+export type TTags = typeof tags.$inferSelect;
