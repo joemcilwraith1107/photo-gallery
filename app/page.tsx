@@ -1,7 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop";
 import { getImagesByTag } from "@/lib/dbQuery";
 import { rNum } from "@/lib/utils";
 
@@ -39,8 +37,6 @@ export default async function Page() {
 					<div className="col-span-1"></div>
 				</div>
 			</main>
-			<ScrollToTop />
-			<Footer />
 		</div>
 	);
 }

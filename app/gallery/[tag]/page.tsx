@@ -23,8 +23,6 @@ export default async function Page({
 			<main className="min-h-0 flex-1">
 				<ImageContent images={images} />
 			</main>
-			<ScrollToTop />
-			<Footer />
 		</div>
 	);
 }
