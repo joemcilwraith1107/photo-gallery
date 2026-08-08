@@ -2,7 +2,7 @@ allowBuilds:
   esbuild: true
   msw: true
   sharp: true
-minimumReleaseAge: 10080 #1week
+minimumReleaseAge: 4320 #3 days
 trustPolicy: no-downgrade
 trustPolicyExclude:
   - "reselect@5.1.1"
