@@ -3,7 +3,7 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   cacheComponents: true,
   images: {
-		deviceSizes: [320, 420, 768, 1024, 1200, 1920, 2160],
+		deviceSizes: [350, 500, 768, 1024, 1200, 1920, 2160],
 		remotePatterns: [
 			{
 				protocol: "https",

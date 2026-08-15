@@ -21,7 +21,7 @@ export default async function TagGallery({ images }: GalleryProps) {
 						className="group relative aspect-square w-full overflow-hidden rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
 					>
 							<Image
-								src={`${process.env.NEXT_PUBLIC_GALLERY_URL}/${image.image.name}-320.webp`}
+								src={`${process.env.NEXT_PUBLIC_GALLERY_URL}/${image.image.name}.webp`}
 								alt={image.image.customMetadata.Caption}
 								fill
 								className="object-cover transition-transform duration-300 group-hover:scale-110"
