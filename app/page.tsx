@@ -6,6 +6,7 @@ import { TImagesSelect } from "@/lib/db/schema";
 import { Suspense } from "react";
 
 import HomeImageLoader from "@/components/HomeImageLoader";
+import LoadingGallery from "@/components/LoadingGallery";
 
 
 export default async function Page() {
@@ -19,7 +20,7 @@ export default async function Page() {
 					<div className="col-span-4 grid grid-rows-6">
 						<div className="col-span-4 row-span-1"></div>
             <div className="col-span-4 row-span-4">
-              <Suspense fallback={"...Loading"}>
+              <Suspense fallback={<LoadingGallery size={1} />}>
 
                 <HomeImageLoader images={images} />
               </Suspense>

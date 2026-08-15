@@ -3,17 +3,18 @@ import Link from "next/link";
 import type { TImagesSelect, TTags } from "@/lib/db/schema";
 
 type GalleryProps = {
-	images: {
+	images: Promise<{
 		tag: TTags;
 		image: TImagesSelect;
-	}[];
+	}[]>;
 };
 
 export default async function TagGallery({ images }: GalleryProps) {
+  const resolvedImages = await images;
 	return (
 
 			<div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-				{images.map((image) => (
+				{resolvedImages.map((image) => (
 						<Link href={`/gallery/${image.tag.sanitisedName}`} key={image.tag.id}>
 					<div
 
