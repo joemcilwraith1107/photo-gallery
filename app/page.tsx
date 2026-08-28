@@ -1,13 +1,9 @@
 import Link from "next/link";
-import { getImagesByTag } from "@/lib/dbQuery";
-
-import { TImagesSelect } from "@/lib/db/schema";
-
 import { Suspense } from "react";
-
 import HomeImageLoader from "@/components/HomeImageLoader";
 import LoadingGallery from "@/components/LoadingGallery";
-
+import type { TImagesSelect } from "@/lib/db/schema";
+import { getImagesByTag } from "@/lib/dbQuery";
 
 export default async function Page() {
 	const images: Promise<TImagesSelect[]> = getImagesByTag("home");
@@ -19,11 +15,10 @@ export default async function Page() {
 					<div className="col-span-1"></div>
 					<div className="col-span-4 grid grid-rows-6">
 						<div className="col-span-4 row-span-1"></div>
-            <div className="col-span-4 row-span-4">
-              <Suspense fallback={<LoadingGallery size={1} />}>
-
-                <HomeImageLoader images={images} />
-              </Suspense>
+						<div className="col-span-4 row-span-4">
+							<Suspense fallback={<LoadingGallery size={1} />}>
+								<HomeImageLoader images={images} />
+							</Suspense>
 						</div>
 						<div className="col-span-4 row-span-1 flex items-center justify-center">
 							<div className="w-1/4 flex justify-between">

@@ -6,7 +6,7 @@ export default async function GalleryLayout({
 	children: React.ReactNode;
 }) {
 	return (
-    <div className="flex min-h-dvh w-full flex-col">
+		<div className="flex min-h-dvh w-full flex-col">
 			<Header />
 			{children}
 		</div>

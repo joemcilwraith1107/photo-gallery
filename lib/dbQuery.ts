@@ -1,21 +1,20 @@
 import { arrayOverlaps, eq } from "drizzle-orm";
-import { images, tags, TTags, type TImagesSelect } from "./db/schema";
-import { db } from "./db/setup";
 import { cacheLife, cacheTag } from "next/cache";
-import { use } from "react";
+import { images, type TImagesSelect, type TTags, tags } from "@/lib/db/schema";
+import { db } from "@/lib/db/setup";
 
 export const getTags = async () => {
-  "use cache"
-  cacheTag("tags")
-  cacheLife("weeks")
-  const tagList = await db.select().from(tags);
-  return tagList;
-}
+	"use cache";
+	cacheTag("tags");
+	cacheLife("weeks");
+	const tagList = await db.select().from(tags);
+	return tagList;
+};
 
 export const getTagInfo = async (tag: string) => {
-  "use cache"
-  cacheTag("tags")
-  cacheLife("weeks")
+	"use cache";
+	cacheTag("tags");
+	cacheLife("weeks");
 	const tagInfo = await db
 		.select()
 		.from(tags)
@@ -24,10 +23,10 @@ export const getTagInfo = async (tag: string) => {
 };
 
 export const getImagesByTag = async (tag: string): Promise<TImagesSelect[]> => {
-  "use cache";
-  cacheTag("images")
-  cacheTag("tags")
-  cacheLife("weeks")
+	"use cache";
+	cacheTag("images");
+	cacheTag("tags");
+	cacheLife("weeks");
 	const taggedImages = await db
 		.select()
 		.from(images)
@@ -37,10 +36,10 @@ export const getImagesByTag = async (tag: string): Promise<TImagesSelect[]> => {
 };
 
 export const getHeaderImages = async (tags: TTags[]) => {
-  "use cache";
-  cacheTag("images")
-  cacheTag("tags")
-  cacheLife("weeks")
+	"use cache";
+	cacheTag("images");
+	cacheTag("tags");
+	cacheLife("weeks");
 	const headerImages: { tag: TTags; image: TImagesSelect }[] = [];
 	const usedImageNames = new Set<string>();
 

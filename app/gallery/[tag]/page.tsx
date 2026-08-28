@@ -1,10 +1,7 @@
 import { Suspense } from "react";
-import Footer from "@/components/Footer";
-import ImageContent from "@/components/ImageContent";
 import ImageGallery from "@/components/ImageGallery";
-import ScrollToTop from "@/components/ScrollToTop";
-import { getImagesByTag, getTagInfo, getTags } from "@/lib/dbQuery";
 import LoadingGallery from "@/components/LoadingGallery";
+import { getImagesByTag, getTagInfo, getTags } from "@/lib/dbQuery";
 
 export async function generateStaticParams() {
 	const tags = await getTags();

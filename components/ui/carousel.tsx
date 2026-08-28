@@ -40,7 +40,7 @@ function useCarousel() {
 
 	return context;
 }
-
+//biome-ignore-start lint/a11y/useSemanticElements: ignoring biome rules on shadcn base components
 function Carousel({
 	orientation = "horizontal",
 	opts,
@@ -169,7 +169,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 		/>
 	);
 }
-
+//biome-ignore-end lint/a11y/useSemanticElements: ignoring biome rules on shadcn base components
 function CarouselPrevious({
 	className,
 	variant = "outline",

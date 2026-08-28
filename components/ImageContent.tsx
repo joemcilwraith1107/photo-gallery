@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import type { TImagesSelect } from "@/lib/db/schema";
 import {
 	Carousel,
 	CarouselContent,
@@ -9,6 +8,7 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
+import type { TImagesSelect } from "@/lib/db/schema";
 
 type Params = {
 	images: TImagesSelect[];
