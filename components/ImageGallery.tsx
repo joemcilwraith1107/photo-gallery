@@ -103,14 +103,14 @@ export default function ImageGallery({
 
 			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogContent
-          className="max-w-[95vw] gap-0 border-0 shadow-none ring-0 sm:max-w-6xl max-h-[95vw] p-0 overflow-hidden bg-white"
+          className="max-w-[95vw] gap-0 border-0 shadow-none ring-0 sm:max-w-6xl p-0 overflow-hidden bg-white"
           showCloseButton={false}
 				>
 					<DialogTitle className="sr-only">Image viewer</DialogTitle>
 					<DialogDescription className="sr-only">
 						Browse images in this gallery
 					</DialogDescription>
-					<div className="relative h-[85vh] w-full px-12">
+					<div className="relative h-[85vh] w-full px-12 py-4">
 						<Carousel
 							key={selectedIndex}
 							setApi={setCarouselApi}
