@@ -103,8 +103,8 @@ export default function ImageGallery({
 
 			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogContent
-					className="max-w-[95vw] gap-0 border-0 bg-transparent shadow-none ring-0 sm:max-w-6xl max-h-[95vw] p-1 overflow-hidden border-4 border-white bg-white"
-					showCloseButton={false}
+          className="max-w-[95vw] gap-0 border-0 shadow-none ring-0 sm:max-w-6xl max-h-[95vw] p-0 overflow-hidden bg-white"
+          showCloseButton={false}
 				>
 					<DialogTitle className="sr-only">Image viewer</DialogTitle>
 					<DialogDescription className="sr-only">
@@ -136,7 +136,7 @@ export default function ImageGallery({
 									</CarouselItem>
 								))}
 							</CarouselContent>
-							<CarouselPrevious variant={"secondary"} />
+							<CarouselPrevious variant={"default"} />
 							<CarouselNext variant={"default"} />
 						</Carousel>
 					</div>
