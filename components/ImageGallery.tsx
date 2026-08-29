@@ -32,28 +32,7 @@ export default function ImageGallery({
 	const onSelect = useCallback((api: CarouselApi) => {
 		if (!api) return;
 		setCurrentIndex(api.selectedScrollSnap());
-  }, []);
-
-	const calculateImageDimensions = (photo: TImagesSelect) => {
-		const maxWidth = window.innerWidth * 0.9;
-		const maxHeight = window.innerHeight * 0.9;
-		const aspectRatio = photo.width / photo.height;
-
-		let width = photo.width;
-		let height = photo.height;
-
-		if (width > maxWidth) {
-			width = maxWidth - 40;
-			height = width / aspectRatio;
-		}
-
-		if (height > maxHeight) {
-			height = maxHeight - 40;
-			width = height * aspectRatio;
-		}
-
-		return { width, height };
-	};
+	}, []);
 
 	useEffect(() => {
 		if (!carouselApi) return;
@@ -82,7 +61,7 @@ export default function ImageGallery({
 						key={image.id}
 						type="button"
 						onClick={() => openAt(index)}
-						className="group relative aspect-square w-full cursor-pointer overflow-hidden rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+						className="group relative aspect-square w-full cursor-pointer overflow-hidden rounded-lg focus:outline-hidden"
 					>
 						<Image
 							src={`${process.env.NEXT_PUBLIC_GALLERY_URL}/${image.name}-320.webp`}
@@ -103,14 +82,15 @@ export default function ImageGallery({
 
 			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogContent
-          className="max-w-[95vw] gap-0 border-0 shadow-none ring-0 sm:max-w-6xl p-0 overflow-hidden bg-white"
-          showCloseButton={false}
+					className="flex h-[90vh] w-[95vw] max-w-7xl flex-col gap-0 overflow-hidden border-0 bg-transparent p-0 shadow-none ring-0 sm:max-w-7xl"
+					showCloseButton
 				>
 					<DialogTitle className="sr-only">Image viewer</DialogTitle>
 					<DialogDescription className="sr-only">
 						Browse images in this gallery
 					</DialogDescription>
-					<div className="relative h-[85vh] w-full px-12 py-4">
+
+					<div className="relative min-h-0 flex-1">
 						<Carousel
 							key={selectedIndex}
 							setApi={setCarouselApi}
@@ -121,26 +101,37 @@ export default function ImageGallery({
 								{resolvedImages.map((image) => (
 									<CarouselItem
 										key={image.id}
-										className="flex flex-col h-full items-center justify-center pl-0"
+										className="flex h-full items-center justify-center pl-0"
 									>
-									<div className="relative h-full w-full">
-											<Image
-												src={`${process.env.NEXT_PUBLIC_GALLERY_URL}/${image.name}.webp`}
-												alt={image.customMetadata.Caption}
-												fill
-												className="object-contain"
-												sizes="90vw"
-												priority
-											/>
-                      </div>
+										{/* Size the bordered box to the image aspect ratio within the slide */}
+										<div className="relative h-full w-full [container-type:size]">
+											<div
+												className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-4 border-white"
+												style={{
+													aspectRatio: `${image.width} / ${image.height}`,
+													width: `min(100cqw, calc(100cqh * ${image.width} / ${image.height}))`,
+													height: `min(100cqh, calc(100cqw * ${image.height} / ${image.width}))`,
+												}}
+											>
+												<Image
+													src={`${process.env.NEXT_PUBLIC_GALLERY_URL}/${image.name}.webp`}
+													alt={image.customMetadata.Caption}
+													fill
+													className="object-cover"
+													sizes="90vw"
+													priority
+												/>
+											</div>
+										</div>
 									</CarouselItem>
 								))}
 							</CarouselContent>
-							<CarouselPrevious variant={"default"} />
-							<CarouselNext variant={"default"} />
+							<CarouselPrevious variant="secondary" className="left-2" />
+							<CarouselNext variant="secondary" className="right-2" />
 						</Carousel>
 					</div>
-					<p className="px-4 pb-4 text-center text-lg text-muted-foreground">
+
+					<p className="shrink-0 px-4 py-3 text-center text-lg text-background">
 						{resolvedImages[currentIndex]?.customMetadata.Caption}
 					</p>
 				</DialogContent>
