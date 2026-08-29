@@ -16,12 +16,12 @@ export default async function Header() {
 			</div>
 			<div className="w-1/4 hidden md:flex flex-row items-center justify-end gap-4 ">
 				<div className="flex flex-row gap-1">
-					<Link href="/gallery">pixlefed</Link>
+					<Link href="https://pixelfed.social/joe_mcilwraith">pixlefed</Link>
 					<ExternalLink size={12} />
 				</div>
 				<p> | </p>
 				<div className="flex flex-row gap-1">
-					<Link href="/gallery">flickr</Link>
+					<Link href="https://www.flickr.com/photos/azima_97/">flickr</Link>
 					<ExternalLink size={12} />
 				</div>
 			</div>
