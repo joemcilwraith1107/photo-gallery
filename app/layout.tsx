@@ -5,7 +5,7 @@ import "../styles/globals.css";
 import { Nunito_Sans } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const nunitoSans = Nunito_Sans({subsets:['latin'],variable:'--font-sans'});
+const nunitoSans = Nunito_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
 	title: "Photo Gallery",

@@ -119,8 +119,8 @@ export default function ImageGallery({
 													fill
 													className="object-cover"
 													sizes="90vw"
-                          priority
-                          blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wgAAuYB4/TKAFcAAAAASUVORK5CYII="
+													priority
+													blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wgAAuYB4/TKAFcAAAAASUVORK5CYII="
 													placeholder="blur"
 												/>
 											</div>
