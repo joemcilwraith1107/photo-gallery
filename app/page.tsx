@@ -21,7 +21,7 @@ export default async function Page() {
 							</Suspense>
 						</div>
 						<div className="col-span-4 row-span-1 flex items-center justify-center">
-							<div className="w-1/4 flex justify-between text-muted-foreground">
+							<div className="w-3/4 md:w-1/2 xl:w-1/4 flex justify-evenly text-muted-foreground">
 								<p>words</p>
 								<p> | </p>
 								<Link href="/gallery">pictures</Link>
