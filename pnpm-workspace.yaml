@@ -3,6 +3,8 @@ allowBuilds:
   msw: true
   sharp: true
 minimumReleaseAge: 4320 #3 days
+nodeVersion: "24.21.0"
+saveExact: true
 trustPolicy: no-downgrade
 trustPolicyExclude:
   - "reselect@5.1.1"
