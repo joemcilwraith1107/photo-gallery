@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import ImageGallery from "@/components/ImageGallery";
 import LoadingGallery from "@/components/LoadingGallery";
-import { getImagesByTag, getTagInfo, getTags } from "@/lib/dbQuery";
+import { getTags } from "@/lib/dbQuery";
+import { TagImages } from "@/components/TagImages";
 
 export async function generateStaticParams() {
 	const tags = await getTags();
@@ -11,17 +11,15 @@ export async function generateStaticParams() {
 	}));
 }
 
-export default async function Page({
+export default function Page({
 	params,
 }: {
 	params: Promise<{ tag: string }>;
 }) {
-	const { tag } = await params;
-	const images = getTagInfo(tag).then((t) => getImagesByTag(t.name));
 	return (
 		<div className="container mx-auto px-4 py-8">
 			<Suspense fallback={<LoadingGallery size={8} />}>
-				<ImageGallery images={images} />
+				<TagImages params={params} />
 			</Suspense>
 		</div>
 	);
