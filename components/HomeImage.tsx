@@ -20,7 +20,9 @@ export default function HomeImage({
 				fill
 				className="object-contain"
 				sizes="(max-width: 768px) 90vw, (max-width: 1200px) 75vw, 60vw"
-				loading="eager"
+        loading="eager"
+        blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wgAAuYB4/TKAFcAAAAASUVORK5CYII="
+													placeholder="blur"
 			/>
 		</div>
 	);

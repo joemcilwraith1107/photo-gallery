@@ -17,6 +17,7 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import type { TImagesSelect } from "@/lib/db/schema";
+import ImageCaption from "@/components/ImageCaption";
 
 export default function ImageGallery({
 	images,
@@ -67,20 +68,17 @@ export default function ImageGallery({
 							src={`${process.env.NEXT_PUBLIC_GALLERY_URL}/${image.name}-320.webp`}
 							alt={image.customMetadata.Caption}
 							fill
-							className="object-cover transition-transform duration-300 group-hover:scale-110"
+							className="object-cover transition-transform duration-300 lg:group-hover:scale-110"
 							loading={index < 4 ? "eager" : "lazy"}
 							sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
 						/>
-						<div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-neutral-900/0 transition-colors duration-300 group-hover:bg-neutral-900/40">
-							<span className="px-3 text-center text-lg font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-								{image.customMetadata.Caption}
-							</span>
-						</div>
+								<ImageCaption caption={image.customMetadata.Caption} />
+
 					</button>
 				))}
 			</div>
 
-			<Dialog open={open} onOpenChange={setOpen}>
+			<Dialog open={open} onOpenChange={setOpen} >
 				<DialogContent
 					className="flex h-[90vh] w-[95vw] max-w-7xl flex-col gap-0 overflow-hidden border-0 bg-transparent p-0 shadow-none ring-0 sm:max-w-7xl"
 					showCloseButton
@@ -95,7 +93,8 @@ export default function ImageGallery({
 							key={selectedIndex}
 							setApi={setCarouselApi}
 							className="h-full w-full"
-							opts={{ align: "center", startIndex: selectedIndex }}
+              opts={{ align: "center", startIndex: selectedIndex, loop:true }}
+
 						>
 							<CarouselContent className="-ml-0 h-full">
 								{resolvedImages.map((image) => (
@@ -103,7 +102,6 @@ export default function ImageGallery({
 										key={image.id}
 										className="flex h-full items-center justify-center pl-0"
 									>
-										{/* Size the bordered box to the image aspect ratio within the slide */}
 										<div className="relative h-full w-full [container-type:size]">
 											<div
 												className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-4 border-white"
@@ -119,11 +117,10 @@ export default function ImageGallery({
 													fill
 													className="object-cover"
 													sizes="90vw"
-													priority
 													blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wgAAuYB4/TKAFcAAAAASUVORK5CYII="
 													placeholder="blur"
 												/>
-											</div>
+                      </div>
 										</div>
 									</CarouselItem>
 								))}
