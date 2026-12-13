@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import LoadingGallery from "@/components/LoadingGallery";
-import { getTags } from "@/lib/dbQuery";
 import { TagImages } from "@/components/TagImages";
+import { getTags } from "@/lib/dbQuery";
 
 export async function generateStaticParams() {
 	const tags = await getTags();
@@ -11,11 +11,7 @@ export async function generateStaticParams() {
 	}));
 }
 
-export default function Page({
-	params,
-}: {
-	params: Promise<{ tag: string }>;
-}) {
+export default function Page({ params }: { params: Promise<{ tag: string }> }) {
 	return (
 		<div className="container mx-auto px-4 py-8">
 			<Suspense fallback={<LoadingGallery size={8} />}>

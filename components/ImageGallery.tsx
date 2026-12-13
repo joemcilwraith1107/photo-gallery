@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { use, useCallback, useEffect, useState } from "react";
+import ImageCaption from "@/components/ImageCaption";
 import {
 	Carousel,
 	type CarouselApi,
@@ -17,7 +18,6 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import type { TImagesSelect } from "@/lib/db/schema";
-import ImageCaption from "@/components/ImageCaption";
 
 export default function ImageGallery({
 	images,
@@ -72,13 +72,12 @@ export default function ImageGallery({
 							loading={index < 4 ? "eager" : "lazy"}
 							sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
 						/>
-								<ImageCaption caption={image.customMetadata.Caption} />
-
+						<ImageCaption caption={image.customMetadata.Caption} />
 					</button>
 				))}
 			</div>
 
-			<Dialog open={open} onOpenChange={setOpen} >
+			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogContent
 					className="flex h-[90vh] w-[95vw] max-w-7xl flex-col gap-0 overflow-hidden border-0 bg-transparent p-0 shadow-none ring-0 sm:max-w-7xl"
 					showCloseButton
@@ -93,8 +92,7 @@ export default function ImageGallery({
 							key={selectedIndex}
 							setApi={setCarouselApi}
 							className="h-full w-full"
-              opts={{ align: "center", startIndex: selectedIndex, loop:true }}
-
+							opts={{ align: "center", startIndex: selectedIndex, loop: true }}
 						>
 							<CarouselContent className="-ml-0 h-full">
 								{resolvedImages.map((image) => (
@@ -120,7 +118,7 @@ export default function ImageGallery({
 													blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wgAAuYB4/TKAFcAAAAASUVORK5CYII="
 													placeholder="blur"
 												/>
-                      </div>
+											</div>
 										</div>
 									</CarouselItem>
 								))}

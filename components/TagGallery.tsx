@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { TImagesSelect, TTags } from "@/lib/db/schema";
 import ImageCaption from "@/components/ImageCaption";
+import type { TImagesSelect, TTags } from "@/lib/db/schema";
 
 type GalleryProps = {
 	images: Promise<
